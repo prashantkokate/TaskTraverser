@@ -1,0 +1,40 @@
+name: TaskTraverser CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -e
+
+            cd /home/ubuntu/TaskTraverser
+
+            git pull origin main
+
+            cd client
+            npm ci
+            npm run build
+
+            sudo rm -rf /var/www/html/*
+            sudo cp -r build/. /var/www/html/
+
+            cd ../server
+            npm ci --omit=dev
+
+            pm2 restart index --update-env
+
+            echo "Deployment completed successfully!"
