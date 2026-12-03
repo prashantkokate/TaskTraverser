@@ -36,7 +36,8 @@ app.get("/TodoTraverse", async (req, res) => {
 });
 
 //get a todo
-
+app.get("/health", async(req,res) =>{
+res.json("healhy")})
 app.get("/TodoTraverse/:id", async (req, res) => {
     try {
         const { id } = req.params;

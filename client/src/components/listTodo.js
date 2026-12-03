@@ -9,7 +9,7 @@ const ListTodos = () => {
 
   const deleteTodo = async id => {
     try {
-      const deleteTodo = await fetch(`http://localhost:5000//TodoTraverse/${id}`, {
+      const deleteTodo = await fetch(`/api/TodoTraverse/${id}`, {
         method: "DELETE"
       });
 
@@ -21,7 +21,7 @@ const ListTodos = () => {
 
   const getTodos = async () => {
     try {
-      const response = await fetch("http://localhost:5000/TodoTraverse");
+      const response = await fetch("/api/TodoTraverse");
       const jsonData = await response.json();
 
       setTodos(jsonData);
